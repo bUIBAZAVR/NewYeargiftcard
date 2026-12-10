@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>С Новым годом, Снежинка ❄️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= ЭКРАН 1: Новогодняя анимация ================= -->
+<section id="hero" class="screen">
+  <canvas id="snow-canvas"></canvas>
+
+  <div class="hero-content">
+    <div class="hero-glow"></div>
+    <!-- Замени этот эмодзи/картинку на своё фото, если хочешь:
+         <img class="hero-avatar" src="assets/img/me.jpg" alt=""> -->
+    <img class="hero-gift" id="hero-emoji" src="assets/img/gift.svg" alt="Подарок">
+    <h1 class="hero-title">
+      <span class="line-1">С Новым годом,</span>
+      <span class="line-2 sparkle-text">Снежинка</span>
+      <span class="heart">&lt;3</span>
+    </h1>
+    <p class="hero-sub">листай вниз ↓</p>
+  </div>
+
+  <div class="scroll-hint" aria-hidden="true">
+    <div class="mouse"><div class="wheel"></div></div>
+  </div>
+</section>
+
+<!-- ================= ЭКРАН 2: Виниловый проигрыватель ================= -->
+<section id="vinyl" class="screen">
+  <h2 class="section-title reveal">Ты — мой главный итог года</h2>
+
+  <div class="player reveal">
+    <div class="deck">
+      <!-- корпус проигрывателя (фон): assets/img/player.svg -->
+      <img class="deck-bg" src="assets/img/player.svg" alt="" aria-hidden="true">
+      <!-- СВОЯ ОБЛОЖКА: замени src на свою картинку — она ляжет на пластинку и будет крутиться -->
+      <img id="album-cover" class="album-art" src="assets/img/cover.svg" alt="Обложка">
+      <button id="play-btn" class="play-btn" aria-label="Пуск / стоп">▶</button>
+    </div>
+    <p class="player-caption" id="player-caption">нажми ▶ — и оно закрутится</p>
+  </div>
+</section>
+
+<!-- ================= ЭКРАН 3: Ёлка с треками ================= -->
+<section id="tree" class="screen">
+  <h2 class="section-title reveal">Посмотри как можно начать этот год 🎄</h2>
+
+  <div class="tree-wrap reveal">
+    <img class="tree-img" src="assets/img/tree.svg" alt="Ёлка">
+    <img class="tree-star" src="assets/img/star_gold.svg" alt="">
+
+    <!-- Обложки-игрушки. data-src — путь к mp3, data-title — название трека -->
+    <button class="ornament" style="--x:50%; --y:22%;"
+            data-src="assets/audio/track1.mp3" data-title="Track 1">
+      <img src="assets/img/palette.svg" alt="">
+    </button>
+    <button class="ornament" style="--x:34%; --y:34%;"
+            data-src="assets/audio/track2.mp3" data-title="Track 2">
+      <img src="assets/img/moon.svg" alt="">
+    </button>
+    <button class="ornament" style="--x:66%; --y:34%;"
+            data-src="assets/audio/track3.mp3" data-title="Track 3">
+      <img src="assets/img/disco.svg" alt="">
+    </button>
+    <button class="ornament" style="--x:24%; --y:52%;"
+            data-src="assets/audio/track4.mp3" data-title="Track 4">
+      <img src="assets/img/vinyl.svg" alt="">
+    </button>
+    <button class="ornament" style="--x:50%; --y:48%;"
+            data-src="assets/audio/track5.mp3" data-title="Track 5">
+      <img src="assets/img/star.svg" alt="">
+    </button>
+    <button class="ornament" style="--x:76%; --y:52%;"
+            data-src="assets/audio/track6.mp3" data-title="Track 6">
+      <img src="assets/img/sunset.svg" alt="">
+    </button>
+    <button class="ornament" style="--x:36%; --y:68%;"
+            data-src="assets/audio/track7.mp3" data-title="Track 7">
+      <img src="assets/img/snow.svg" alt="">
+    </button>
+    <button class="ornament" style="--x:64%; --y:68%;"
+            data-src="assets/audio/track8.mp3" data-title="Track 8">
+      <img src="assets/img/candy.svg" alt="">
+    </button>
+  </div>
+
+  <p class="tree-hint reveal">тыкни в шарик — заиграет трек ♪</p>
+</section>
+
+<!-- ================= Плеер (низ экрана) ================= -->
+<div id="mini-player" class="mini-player hidden">
+  <div class="mp-disc spinning" id="mp-disc"><img id="mp-cover" src="" alt=""></div>
+  <div class="mp-info">
+    <div class="mp-title" id="mp-title">—</div>
+    <div class="mp-progress"><div class="mp-bar" id="mp-bar"></div></div>
+  </div>
+  <button id="mp-toggle" class="mp-toggle">⏸</button>
+  <button id="mp-close" class="mp-close">✕</button>
+</div>
+
+<audio id="audio" preload="none"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
