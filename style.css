@@ -75,11 +75,13 @@ body {
 }
 @keyframes pulse { 0%,100%{opacity:.6; transform:translate(-50%,-50%) scale(1)} 50%{opacity:1; transform:translate(-50%,-50%) scale(1.15)} }
 
-.hero-emoji {
-  font-size: clamp(4rem, 16vw, 7rem);
+.hero-gift {
+  width: clamp(110px, 28vw, 170px);
+  height: auto;
+  display: block;
+  margin: 0 auto 20px;
   animation: floaty 3.5s ease-in-out infinite;
-  filter: drop-shadow(0 0 25px rgba(255, 217, 125, .5));
-  margin-bottom: 20px;
+  filter: drop-shadow(0 14px 28px rgba(0,0,0,.5)) drop-shadow(0 0 25px rgba(255, 217, 125, .45));
 }
 @keyframes floaty { 0%,100%{transform:translateY(0) rotate(-4deg)} 50%{transform:translateY(-18px) rotate(4deg)} }
 
@@ -156,156 +158,42 @@ body {
 /* ============ Экран 2: винил ============ */
 .player { display: flex; flex-direction: column; align-items: center; }
 
-.player-body {
+.deck {
   position: relative;
-  width: min(88vw, 420px);
-  aspect-ratio: 1 / 1;
-  background: linear-gradient(145deg, #2a2f45, #14182b);
-  border-radius: 22px;
-  box-shadow:
-    0 25px 60px rgba(0,0,0,.55),
-    inset 0 1px 0 rgba(255,255,255,.08);
-  padding: 6%;
+  width: min(90vw, 460px);
+  aspect-ratio: 4 / 3;
 }
-
-.platter {
-  position: absolute;
-  top: 8%; left: 6%;
-  width: 74%; height: 74%;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #3c4260, #20253c 70%);
-  box-shadow: inset 0 4px 14px rgba(0,0,0,.5);
-  display: flex; align-items: center; justify-content: center;
-}
+.deck-bg { position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
 
 .album-art {
   position: absolute;
-  width: 58%; height: 58%;
-  left: 8%; top: 8%;
-  border-radius: 14px;
+  left: 7.8%; top: 12.5%;
+  width: 56.2%;
+  aspect-ratio: 1;
+  border-radius: 50%;
   object-fit: cover;
-  box-shadow: 0 10px 25px rgba(0,0,0,.5);
-  z-index: 3;
-}
-
-.record {
-  position: absolute;
-  width: 92%; height: 92%;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle, #111 0 18%, transparent 18%),
-    repeating-radial-gradient(circle, #191919 0 2px, #232323 2px 4px);
-  box-shadow: 0 6px 20px rgba(0,0,0,.6);
-  transform: translateX(34%) rotate(0deg);
-  transition: transform .8s ease;
-  display: flex; align-items: center; justify-content: center;
-  z-index: 2;
-}
-.record.spinning { animation: spin 3.5s linear infinite; }
-@keyframes spin { to { transform: translateX(34%) rotate(360deg); } }
-
-.record-label {
-  width: 34%; height: 34%;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--pink), #c9184a);
-  color: #fff;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1.6rem;
+  box-shadow: 0 10px 26px rgba(0,0,0,.55);
   z-index: 1;
 }
-.record-hole {
-  position: absolute;
-  width: 5%; height: 5%;
-  border-radius: 50%;
-  background: #0a0d1a;
-}
-
-.tonearm {
-  position: absolute;
-  top: 6%; right: 7%;
-  width: 34%; height: 60%;
-  z-index: 4;
-  transform-origin: 82% 10%;
-  transform: rotate(-28deg);
-  transition: transform 1s ease;
-}
-.tonearm.on { transform: rotate(6deg); }
-.arm-base {
-  position: absolute;
-  top: 0; right: 0;
-  width: 34px; height: 34px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #6b7290, #2a2f45);
-  box-shadow: 0 3px 8px rgba(0,0,0,.5);
-}
-.arm-bar {
-  position: absolute;
-  top: 16px; right: 15px;
-  width: 4px; height: 78%;
-  background: linear-gradient(#aab2cc, #5b6280);
-  transform-origin: top center;
-  transform: rotate(18deg);
-  border-radius: 2px;
-}
-.arm-head {
-  position: absolute;
-  bottom: 4%; left: 6%;
-  width: 20px; height: 12px;
-  background: #ccd3e8;
-  border-radius: 3px;
-  transform: rotate(18deg);
-}
-
-.player-panel {
-  position: absolute;
-  bottom: 6%; right: 6%;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
+.album-art.spinning { animation: vinylspin 3.5s linear infinite; }
+@keyframes vinylspin { to { transform: rotate(360deg); } }
 
 .play-btn {
-  width: 54px; height: 54px;
+  position: absolute;
+  right: 4%; bottom: 10%;
+  width: 15%;
+  aspect-ratio: 1;
   border-radius: 50%;
   border: none;
   background: radial-gradient(circle at 35% 30%, var(--accent), #457b9d);
   color: #0a1128;
-  font-size: 1.2rem;
+  font-size: clamp(.9rem, 3.5vw, 1.25rem);
   cursor: pointer;
   box-shadow: 0 6px 16px rgba(168,218,220,.35);
   transition: transform .15s;
+  z-index: 2;
 }
 .play-btn:active { transform: scale(.92); }
-
-.knob {
-  width: 22px; height: 22px;
-  border-radius: 50%;
-  background: conic-gradient(#3c4260, #6b7290, #3c4260);
-  box-shadow: inset 0 2px 4px rgba(0,0,0,.5);
-  position: relative;
-}
-.knob::after {
-  content: '';
-  position: absolute;
-  top: 2px; left: 50%;
-  width: 2px; height: 7px;
-  background: var(--gold);
-  transform: translateX(-50%);
-  border-radius: 1px;
-}
-
-.power-led {
-  position: absolute;
-  bottom: 8%; left: 8%;
-  width: 10px; height: 10px;
-  border-radius: 50%;
-  background: #555;
-  transition: all .4s;
-}
-.power-led.on {
-  background: var(--gold);
-  box-shadow: 0 0 12px var(--gold);
-}
 
 .player-caption {
   margin-top: 26px;
@@ -319,58 +207,27 @@ body {
 .tree-wrap {
   position: relative;
   width: min(92vw, 460px);
-  aspect-ratio: 1 / 1.05;
+  aspect-ratio: 512 / 560;
+}
+
+.tree-img {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  filter: drop-shadow(0 18px 30px rgba(0,0,0,.45));
+  pointer-events: none;
 }
 
 .tree-star {
   position: absolute;
-  top: -2%; left: 50%;
+  top: -3.5%; left: 50%;
+  width: clamp(40px, 11vw, 58px);
   transform: translateX(-50%);
-  font-size: 2.4rem;
-  filter: drop-shadow(0 0 14px var(--gold));
+  filter: drop-shadow(0 0 16px var(--gold));
   animation: twinkle 2s ease-in-out infinite;
+  pointer-events: none;
 }
-@keyframes twinkle { 0%,100%{transform:translateX(-50%) scale(1)} 50%{transform:translateX(-50%) scale(1.2)} }
-
-.tree-layer {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 0; height: 0;
-  filter: drop-shadow(0 8px 18px rgba(0,0,0,.4));
-}
-.tree-top {
-  top: 4%;
-  border-left: 90px solid transparent;
-  border-right: 90px solid transparent;
-  border-bottom: 150px solid #14532d;
-}
-.tree-mid {
-  top: 26%;
-  border-left: 125px solid transparent;
-  border-right: 125px solid transparent;
-  border-bottom: 185px solid #166534;
-}
-.tree-bot {
-  top: 52%;
-  border-left: 160px solid transparent;
-  border-right: 160px solid transparent;
-  border-bottom: 215px solid #15803d;
-}
-@media (max-width: 430px) {
-  .tree-top { border-left-width:70px; border-right-width:70px; border-bottom-width:120px; }
-  .tree-mid { border-left-width:98px; border-right-width:98px; border-bottom-width:150px; }
-  .tree-bot { border-left-width:126px; border-right-width:126px; border-bottom-width:175px; }
-}
-
-.tree-trunk {
-  position: absolute;
-  bottom: -4%; left: 50%;
-  transform: translateX(-50%);
-  width: 34px; height: 9%;
-  background: linear-gradient(#7c4a21, #5b3517);
-  border-radius: 6px;
-}
+@keyframes twinkle { 0%,100%{transform:translateX(-50%) scale(1)} 50%{transform:translateX(-50%) scale(1.18) rotate(6deg)} }
 
 .ornament {
   position: absolute;
@@ -519,6 +376,6 @@ body {
 /* ============ Десктоп ============ */
 @media (min-width: 900px) {
   .screen { padding: 10vh 40px; }
-  .player-body { width: 460px; }
+  .deck { width: 520px; }
   .tree-wrap { width: 500px; }
 }

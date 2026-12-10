@@ -56,9 +56,7 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
 /* ================= Виниловый проигрыватель ================= */
 const playBtn = document.getElementById('play-btn');
-const record = document.getElementById('record');
-const tonearm = document.getElementById('tonearm');
-const led = document.getElementById('led');
+const albumCover = document.getElementById('album-cover');
 const caption = document.getElementById('player-caption');
 let vinylOn = false;
 
@@ -69,9 +67,7 @@ const captions = [
 
 playBtn.addEventListener('click', () => {
   vinylOn = !vinylOn;
-  record.classList.toggle('spinning', vinylOn);
-  tonearm.classList.toggle('on', vinylOn);
-  led.classList.toggle('on', vinylOn);
+  albumCover.classList.toggle('spinning', vinylOn);
   playBtn.textContent = vinylOn ? '⏸' : '▶';
   caption.textContent = vinylOn ? captions[1] : captions[0];
 });
